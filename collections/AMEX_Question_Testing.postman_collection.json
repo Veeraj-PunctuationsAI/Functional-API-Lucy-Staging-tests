@@ -1,0 +1,1431 @@
+{
+  "info": {
+    "_postman_id": "b27c50a9-c06e-4fd1-a1e6-8cc32fa1af94",
+    "name": "AMEX_Question_Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Setup",
+      "item": [
+        {
+          "name": "Start_API_1368",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Body matches string\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"authToken\");",
+                  "});",
+                  "",
+                  "var responseBody = pm.response.json();",
+                  "pm.globals.set(\"authToken-1368\", responseBody.authToken);",
+                  "pm.collectionVariables.set('token', responseBody.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_1368}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": \"{{test-user}}\",\n  \"conn\": \"\",\n  \"firstname\": \"{{test-first-name}}\",\n  \"lastname\": \"{{test-last-name}}\",\n  \"sourceid\": \"\",\n  \"company\": 1368\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/start",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "start"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Questions",
+      "item": [
+        {
+          "name": "Q1: What are all the different business units within Amex?",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Global Data\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Global Data\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-1368}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=What are all the different business units within Amex?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788860159&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1368&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "What are all the different business units within Amex?"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788860159"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "1368"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q2: American Express proprietary revenue figures by country and region for 2025 and 2026 ranked descendingly",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- eMarketer\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"eMarketer\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-1368}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=American Express proprietary revenue figures by country and region for 2025 and 2026 ranked descendingly&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788860159&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1368&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "American Express proprietary revenue figures by country and region for 2025 and 2026 ranked descendingly"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788860159"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "1368"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q3: what are the drivers of satisfaction for Centurion customers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Mintel\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Mintel\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-1368}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=what are the drivers of satisfaction for Centurion customers&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788860159&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1368&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "what are the drivers of satisfaction for Centurion customers"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788860159"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "1368"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q4: How are American Express customers responding to AI-driven email marketing strategies in 2026?",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Mintel\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Mintel\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-1368}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=How are American Express customers responding to AI-driven email marketing strategies in 2026?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788860159&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1368&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "How are American Express customers responding to AI-driven email marketing strategies in 2026?"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788860159"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "1368"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q5: What is the industry standard benchmark for the percent of emails that go to spam folders specifically for the Financial Services industry?",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- eMarketer\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"eMarketer\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-1368}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=What is the industry standard benchmark for the percent of emails that go to spam folders specifically for the Financial Services industry?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788860159&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1368&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "What is the industry standard benchmark for the percent of emails that go to spam folders specifically for the Financial Services industry?"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788860159"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "1368"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q6: what do you know about PZN offers?",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Collage Group\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Collage Group\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-1368}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=what do you know about PZN offers?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788860159&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1368&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "what do you know about PZN offers?"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788860159"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "1368"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q7: Is there anything that users really don't want to see? or causes really negative reactions?",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Ypulse Articles\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Ypulse Articles\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-1368}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=Is there anything that users really don't want to see? or causes really negative reactions?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788860159&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1368&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Is there anything that users really don't want to see? or causes really negative reactions?"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788860159"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "1368"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q8: How might this negatively impact the use of Pay Over Time?",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Bloomberg Wealth\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Bloomberg Wealth\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-1368}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=How might this negatively impact the use of Pay Over Time?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788860159&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1368&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "How might this negatively impact the use of Pay Over Time?"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788860159"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "1368"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q9: any data on pay.com.au's market share as a bill payment provider and the total market size for bill payment in australia?",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Euromonitor\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Euromonitor\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-1368}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=any data on pay.com.au's market share as a bill payment provider and the total market size for bill payment in australia?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788860159&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1368&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "any data on pay.com.au's market share as a bill payment provider and the total market size for bill payment in australia?"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788860159"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "1368"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q10: How do Amex Offers compare to other bank Card Linked / cashback offers in the UK?",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Global Data\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Global Data\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-1368}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=How do Amex Offers compare to other bank Card Linked / cashback offers in the UK?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788860159&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1368&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "How do Amex Offers compare to other bank Card Linked / cashback offers in the UK?"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788860159"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "1368"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q11: what is the total market value for bill payment providers in the uk?",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Bloomberg Quicktake\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Bloomberg Quicktake\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-1368}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=what is the total market value for bill payment providers in the uk?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788860159&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1368&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "what is the total market value for bill payment providers in the uk?"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788860159"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "1368"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q12: How do Brex and Ramp articulate their value to cash flow for small business owners?",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Javelin\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Javelin\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-1368}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=How do Brex and Ramp articulate their value to cash flow for small business owners?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788860159&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1368&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "How do Brex and Ramp articulate their value to cash flow for small business owners?"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788860159"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "1368"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "baseUrl",
+      "value": "https://staging.lucy.ai/api/qna"
+    }
+  ]
+}

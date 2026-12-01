@@ -1,0 +1,1321 @@
+{
+  "info": {
+    "_postman_id": "dfcbc07c-4acf-4709-a660-463a2e5ec21e",
+    "name": "84.51_Question_Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Setup",
+      "item": [
+        {
+          "name": "Start_API_841",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Body matches string\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"authToken\");",
+                  "});",
+                  "",
+                  "var responseBody = pm.response.json();",
+                  "pm.globals.set(\"authToken-841\", responseBody.authToken);",
+                  "pm.collectionVariables.set('token', responseBody.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_841}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": \"{{test-user}}\",\n  \"conn\": \"\",\n  \"firstname\": \"{{test-first-name}}\",\n  \"lastname\": \"{{test-last-name}}\",\n  \"sourceid\": \"\",\n  \"company\": 841\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/start",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "start"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Questions",
+      "item": [
+        {
+          "name": "Q1: 84.51 white paper consumer insights research",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- 84.51° Knowledge Hub\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"84.51° Knowledge Hub\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-841}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=84.51 white paper consumer insights research&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788176795&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=841&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "84.51 white paper consumer insights research"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788176795"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "841"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q2: 84.51 shopper science first-party data petabytes methodology",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- 84.51° Commercial (Shareable)\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"84.51° Commercial (Shareable)\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-841}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=84.51 shopper science first-party data petabytes methodology&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788176795&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=841&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "84.51 shopper science first-party data petabytes methodology"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788176795"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "841"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q3: 84.51 Thought Leadership Survey shopper behavior findings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- 84.51° Third Party Research\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"84.51° Third Party Research\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-841}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=84.51 Thought Leadership Survey shopper behavior findings&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788176795&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=841&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "84.51 Thought Leadership Survey shopper behavior findings"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788176795"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "841"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q4: 84.51 Numerator data source health sustainability attitudes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Strategic Targets\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Strategic Targets\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-841}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=84.51 Numerator data source health sustainability attitudes&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788176795&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=841&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "84.51 Numerator data source health sustainability attitudes"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788176795"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "841"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q5: 84.51 IT security data governance compliance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- 84.51° Knowledge Hub\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"84.51° Knowledge Hub\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-841}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=84.51 IT security data governance compliance&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788176795&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=841&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "84.51 IT security data governance compliance"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788176795"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "841"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q6: 84.51 2021 Key Learning consumer sentiment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Externally Shareable Customer Digests\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Externally Shareable Customer Digests\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-841}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=84.51 2021 Key Learning consumer sentiment&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788176795&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=841&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "84.51 2021 Key Learning consumer sentiment"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788176795"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "841"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q7: AI Reactions machine learning customer insights real-time intelligence",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- 84.51° Knowledge Hub\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"84.51° Knowledge Hub\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-841}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=AI Reactions machine learning customer insights real-time intelligence&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788176795&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=841&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "AI Reactions machine learning customer insights real-time intelligence"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788176795"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "841"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q8: AI Reactions neuromarketing advertising testing campaign measurement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Holiday Analysis\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Holiday Analysis\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-841}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=AI Reactions neuromarketing advertising testing campaign measurement&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788176795&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=841&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "AI Reactions neuromarketing advertising testing campaign measurement"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788176795"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "841"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q9: AI Reactions 84.51 product overview capabilities what does it do",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- 84.51° CaMID\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"84.51° CaMID\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-841}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=AI Reactions 84.51 product overview capabilities what does it do&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788176795&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=841&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "AI Reactions 84.51 product overview capabilities what does it do"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788176795"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "841"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q10: AI Reactions features 84.51 customer engagement real-time personalization",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- Externally Shareable Customer Digests\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"Externally Shareable Customer Digests\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-841}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=AI Reactions features 84.51 customer engagement real-time personalization&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788176795&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=841&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "AI Reactions features 84.51 customer engagement real-time personalization"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788176795"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "841"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Q11: What capabilities does AI Reactions offer compared to Stratum and Unify",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Answer from source -- 84.51° Knowledge Hub\", function () {",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                  "    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {",
+                  "        pm.expect.fail(\"contentType not json/text: \" + contentType);",
+                  "    }",
+                  "    const jsonData = pm.response.json();",
+                  "    const answersArray = jsonData.answers || [];",
+                  "    let isSourceFound = false;",
+                  "    for (let i = 0; i < answersArray.length; i++) {",
+                  "        if (answersArray[i].Cite && answersArray[i].Cite.includes(\"84.51° Knowledge Hub\")) {",
+                  "            isSourceFound = true;",
+                  "            break;",
+                  "        }",
+                  "    }",
+                  "    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{authToken-841}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/answers?q=What capabilities does AI Reactions offer compared to Stratum and Unify&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1788176795&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=841&synopsis=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "What capabilities does AI Reactions offer compared to Stratum and Unify"
+                },
+                {
+                  "key": "source",
+                  "value": "lucy"
+                },
+                {
+                  "key": "selected_answers_limit",
+                  "value": "12"
+                },
+                {
+                  "key": "resultsize",
+                  "value": "small"
+                },
+                {
+                  "key": "debugmode",
+                  "value": "true"
+                },
+                {
+                  "key": "t",
+                  "value": "1788176795"
+                },
+                {
+                  "key": "researchType",
+                  "value": "QnA"
+                },
+                {
+                  "key": "selectedLanguage",
+                  "value": "null"
+                },
+                {
+                  "key": "view",
+                  "value": "answer"
+                },
+                {
+                  "key": "isdocview",
+                  "value": "false"
+                },
+                {
+                  "key": "saveHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lucy-version",
+                  "value": "4"
+                },
+                {
+                  "key": "companyId",
+                  "value": "841"
+                },
+                {
+                  "key": "synopsis",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "baseUrl",
+      "value": "https://staging.lucy.ai/api/qna"
+    }
+  ]
+}

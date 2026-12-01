@@ -1,0 +1,44 @@
+{
+  "clients": [
+    {
+      "name": "AMEX_Question_Testing",
+      "displayName": "American Express",
+      "companyId": 1368,
+      "basePath": "/api/qna",
+      "solrCompanies": null,
+      "questions": [
+        { "q": "What are all the different business units within Amex?", "expectedSource": "Global Data" },
+        { "q": "American Express proprietary revenue figures by country and region for 2025 and 2026 ranked descendingly", "expectedSource": "eMarketer" },
+        { "q": "what are the drivers of satisfaction for Centurion customers", "expectedSource": "Mintel" },
+        { "q": "How are American Express customers responding to AI-driven email marketing strategies in 2026?", "expectedSource": "Mintel" },
+        { "q": "What is the industry standard benchmark for the percent of emails that go to spam folders specifically for the Financial Services industry?", "expectedSource": "eMarketer" },
+        { "q": "what do you know about PZN offers?", "expectedSource": "Collage Group" },
+        { "q": "Is there anything that users really don't want to see? or causes really negative reactions?", "expectedSource": "Ypulse Articles" },
+        { "q": "How might this negatively impact the use of Pay Over Time?", "expectedSource": "Bloomberg Wealth" },
+        { "q": "any data on pay.com.au's market share as a bill payment provider and the total market size for bill payment in australia?", "expectedSource": "Euromonitor" },
+        { "q": "How do Amex Offers compare to other bank Card Linked / cashback offers in the UK?", "expectedSource": "Global Data" },
+        { "q": "what is the total market value for bill payment providers in the uk?", "expectedSource": "Bloomberg Quicktake" },
+        { "q": "How do Brex and Ramp articulate their value to cash flow for small business owners?", "expectedSource": "Javelin" }
+      ]
+    },
+    {
+      "name": "84.51_Question_Testing",
+      "displayName": "84.51",
+      "companyId": 841,
+      "basePath": "/api/qna",
+      "questions": [
+        "84.51 white paper consumer insights research",
+        "84.51 shopper science first-party data petabytes methodology",
+        "84.51 Thought Leadership Survey shopper behavior findings",
+        "84.51 Numerator data source health sustainability attitudes",
+        "84.51 IT security data governance compliance",
+        "84.51 2021 Key Learning consumer sentiment",
+        "AI Reactions machine learning customer insights real-time intelligence",
+        "AI Reactions neuromarketing advertising testing campaign measurement",
+        "AI Reactions 84.51 product overview capabilities what does it do",
+        "AI Reactions features 84.51 customer engagement real-time personalization",
+        "What capabilities does AI Reactions offer compared to Stratum and Unify"
+      ]
+    }
+  ]
+}

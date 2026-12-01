@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Generated test reports
+reports/
+
+# Cached Auth0 login (contains a live id_token) — never commit
+.lucy_auth_cache.json
+
+# Local secrets / overrides
+secrets/*.local.json
+.env
+.env.local
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

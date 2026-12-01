@@ -1,0 +1,30 @@
+{
+  "name": "functional-api-test-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Newman-based functional API test automation for Lucy.ai QnA Postman collections.",
+  "scripts": {
+    "test": "node scripts/run.js",
+    "test:qa": "node scripts/run.js --env=qa",
+    "test:staging": "node scripts/run.js --env=staging",
+    "test:prod": "node scripts/run.js --env=prod",
+    "test:kerry": "node scripts/run.js --only=KERRY_Question_Testing",
+    "test:kraft": "node scripts/run.js --only=KRAFT_Tableau_Question_Testing",
+    "test:shared220": "node scripts/run.js --only=Shared-Trained_220",
+    "login": "node scripts/auth.js --env=staging",
+    "login:fresh": "node scripts/auth.js --env=staging --fresh-login",
+    "make-collection": "node scripts/make-collection.js"
+  },
+  "keywords": [
+    "api-testing",
+    "newman",
+    "postman",
+    "automation"
+  ],
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "newman": "^6.2.2",
+    "newman-reporter-htmlextra": "^1.23.1",
+    "playwright": "^1.62.1"
+  }
+}

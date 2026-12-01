@@ -1,0 +1,37 @@
+[
+  {
+    "name": "KERRY_Question_Testing",
+    "displayName": "KERRY_Questions",
+    "file": "KERRY_Question_Testing.postman_collection.json",
+    "basePath": "/api/qna",
+    "tokenVar": "token_1396"
+  },
+  {
+    "name": "KRAFT_Tableau_Question_Testing",
+    "displayName": "KRAFT_Tableau",
+    "file": "KRAFT_Tableau_Question_Testing.postman_collection.json",
+    "basePath": "/api/qna",
+    "tokenVar": "token_880"
+  },
+  {
+    "name": "Shared-Trained_220",
+    "displayName": "Answer training related tests",
+    "file": "Shared-Trained_220.postman_collection.json",
+    "basePath": "/api/qna",
+    "tokenVar": "token_220"
+  },
+  {
+    "name": "AMEX_Question_Testing",
+    "displayName": "American Express",
+    "file": "AMEX_Question_Testing.postman_collection.json",
+    "basePath": "/api/qna",
+    "tokenVar": "token_1368"
+  },
+  {
+    "name": "84.51_Question_Testing",
+    "displayName": "84.51",
+    "file": "84.51_Question_Testing.postman_collection.json",
+    "basePath": "/api/qna",
+    "tokenVar": "token_841"
+  }
+]

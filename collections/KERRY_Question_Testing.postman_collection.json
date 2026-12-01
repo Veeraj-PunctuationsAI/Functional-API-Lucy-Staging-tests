@@ -1,0 +1,1280 @@
+{
+	"info": {
+		"_postman_id": "d8555a76-31e9-468f-a1b7-886e169f646a",
+		"name": "KERRY_Question_Testing",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44275798",
+		"_collection_link": "https://go.postman.co/collection/44275798-d8555a76-31e9-468f-a1b7-886e169f646a?source=collection_link"
+	},
+	"item": [
+		{
+			"name": "Setup",
+			"item": [
+				{
+					"name": "Start_API_1396",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"authToken\");\r",
+									"});\r",
+									"\r",
+									"responseBody = pm.response.json()\r",
+									"pm.globals.set(\"authToken-1396\", responseBody.authToken);\r",
+									"pm.collectionVariables.set('token', pm.response.json().token)\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "0",
+									"value": {
+										"key": "token",
+										"value": "",
+										"type": "string"
+									},
+									"type": "any"
+								},
+								{
+									"key": "token",
+									"value": "{{token_1396}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"user\":\"{{test-user}}\",\"conn\":\"\",\"firstname\":\"{{test-first-name}}\",\"lastname\":\"{{test-last-name}}\",\"sourceid\":\"\",\"company\":1396}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/start",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"start"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Questions",
+			"item": [
+				{
+					"name": "What are common types of dairy products?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- LATAM Data & Consumer Insights\", function () {\r",
+									"\r",
+									"    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";\r",
+									"\r",
+									"    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {\r",
+									"    pm.expect.fail(\"contentType not matched json/text: \" + contentType);\r",
+									"}\r",
+									"\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const answersArray = jsonData.answers || [];\r",
+									"\r",
+									"    let isSourceFound = false;\r",
+									"\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if (\r",
+									"            answersArray[i].Source &&\r",
+									"            answersArray[i].Cite &&\r",
+									"            answersArray[i].Cite.includes(\"LATAM Data & Consumer Insights\")\r",
+									"        ) {\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"\r",
+									"    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-1396}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=What are common types of dairy products?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1770718316&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1396&synopsis=false&tempQuestionId=4c9c5838-f6e3-b8ec-a18b-898c80ef70b9\n",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "What are common types of dairy products?"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "12"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1770718316"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "1396"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "4c9c5838-f6e3-b8ec-a18b-898c80ef70b9\n"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Which milks are excluded from the category?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- LATAM Data & Consumer Insights\", function () {\r",
+									"\r",
+									"    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";\r",
+									"\r",
+									"    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {\r",
+									"    pm.expect.fail(\"contentType not matched json/text: \" + contentType);\r",
+									"}\r",
+									"\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const answersArray = jsonData.answers || [];\r",
+									"\r",
+									"    let isSourceFound = false;\r",
+									"\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if (\r",
+									"            answersArray[i].Source &&\r",
+									"            answersArray[i].Cite &&\r",
+									"            answersArray[i].Cite.includes(\"LATAM Data & Consumer Insights\")\r",
+									"        ) {\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"\r",
+									"    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-1396}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=Which milks are excluded from the category?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1770719155&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1396&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "Which milks are excluded from the category?"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "12"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1770719155"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "1396"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "4c9c5838-f6e3-b8ec-a18b-898c80ef70b9\n",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Which milks are excluded from definition?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- Mintel\", function () {\r",
+									"\r",
+									"    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";\r",
+									"\r",
+									"    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {\r",
+									"    pm.expect.fail(\"contentType not matched json/text: \" + contentType);\r",
+									"}\r",
+									"\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const answersArray = jsonData.answers || [];\r",
+									"\r",
+									"    let isSourceFound = false;\r",
+									"\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if (\r",
+									"            answersArray[i].Source &&\r",
+									"            answersArray[i].Cite &&\r",
+									"            answersArray[i].Cite.includes(\"Mintel\")\r",
+									"        ) {\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"\r",
+									"    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-1396}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=Which milks are excluded from definition?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1770719547&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1396&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "Which milks are excluded from definition?"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "12"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1770719547"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "1396"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "4c9c5838-f6e3-b8ec-a18b-898c80ef70b9\n",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Are powdered forms included in definitions?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- ProActive Health\", function () {\r",
+									"\r",
+									"    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";\r",
+									"\r",
+									"    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {\r",
+									"    pm.expect.fail(\"contentType not matched json/text: \" + contentType);\r",
+									"}\r",
+									"\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const answersArray = jsonData.answers || [];\r",
+									"\r",
+									"    let isSourceFound = false;\r",
+									"\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if (\r",
+									"            answersArray[i].Source &&\r",
+									"            answersArray[i].Cite &&\r",
+									"            answersArray[i].Cite.includes(\"ProActive Health\")\r",
+									"        ) {\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"\r",
+									"    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-1396}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=Are powdered forms included in definitions?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1770719666&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1396&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "Are powdered forms included in definitions?"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "12"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1770719666"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "1396"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "4c9c5838-f6e3-b8ec-a18b-898c80ef70b9\n",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "How do sweeteners impact powder product loyalty?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- ProActive Health\", function () {\r",
+									"\r",
+									"    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";\r",
+									"\r",
+									"    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {\r",
+									"    pm.expect.fail(\"contentType not matched json/text: \" + contentType);\r",
+									"}\r",
+									"\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const answersArray = jsonData.answers || [];\r",
+									"\r",
+									"    let isSourceFound = false;\r",
+									"\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if (\r",
+									"            answersArray[i].Source &&\r",
+									"            answersArray[i].Cite &&\r",
+									"            answersArray[i].Cite.includes(\"ProActive Health\")\r",
+									"        ) {\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"\r",
+									"    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-1396}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=How do sweeteners impact powder product loyalty?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1770719828&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1396&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "How do sweeteners impact powder product loyalty?"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "12"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1770719828"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "1396"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "4c9c5838-f6e3-b8ec-a18b-898c80ef70b9\n",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "How do consumers perceive sweetener effects?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- PowerBI\", function () {\r",
+									"\r",
+									"    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";\r",
+									"\r",
+									"    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {\r",
+									"    pm.expect.fail(\"contentType not matched json/text: \" + contentType);\r",
+									"}\r",
+									"\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const answersArray = jsonData.answers || [];\r",
+									"\r",
+									"    let isSourceFound = false;\r",
+									"\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if (\r",
+									"            answersArray[i].Source &&\r",
+									"            answersArray[i].Cite &&\r",
+									"            answersArray[i].Cite.includes(\"PowerBI\")\r",
+									"        ) {\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"\r",
+									"    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-1396}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=How do consumers perceive sweetener effects?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1770720011&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1396&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "How do consumers perceive sweetener effects?"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "12"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1770720011"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "1396"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "4c9c5838-f6e3-b8ec-a18b-898c80ef70b9\n",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Does naturalness affect sweetener health perception?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- SEA Country Marketing\", function () {\r",
+									"\r",
+									"    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";\r",
+									"\r",
+									"    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {\r",
+									"    pm.expect.fail(\"contentType not matched json/text: \" + contentType);\r",
+									"}\r",
+									"\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const answersArray = jsonData.answers || [];\r",
+									"\r",
+									"    let isSourceFound = false;\r",
+									"\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if (\r",
+									"            answersArray[i].Source &&\r",
+									"            answersArray[i].Cite &&\r",
+									"            answersArray[i].Cite.includes(\"SEA Country Marketing\")\r",
+									"        ) {\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"\r",
+									"    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-1396}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=Does naturalness affect sweetener health perception?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1770720090&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1396&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "Does naturalness affect sweetener health perception?"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "12"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1770720090"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "1396"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "4c9c5838-f6e3-b8ec-a18b-898c80ef70b9\n",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Why don't sweetener claims influence purchases?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- Mintel\", function () {\r",
+									"\r",
+									"    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";\r",
+									"\r",
+									"    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {\r",
+									"    pm.expect.fail(\"contentType not matched json/text: \" + contentType);\r",
+									"}\r",
+									"\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const answersArray = jsonData.answers || [];\r",
+									"\r",
+									"    let isSourceFound = false;\r",
+									"\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if (\r",
+									"            answersArray[i].Source &&\r",
+									"            answersArray[i].Cite &&\r",
+									"            answersArray[i].Cite.includes(\"Mintel\")\r",
+									"        ) {\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"\r",
+									"    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-1396}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=Why don't sweetener claims influence purchases?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1770720090&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1396&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "Why don't sweetener claims influence purchases?"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "12"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1770720090"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "1396"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "4c9c5838-f6e3-b8ec-a18b-898c80ef70b9\n",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Are consumers willing to pay premium?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- Mintel\", function () {\r",
+									"\r",
+									"    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";\r",
+									"\r",
+									"    if (!(contentType.includes(\"application/json\") || contentType.includes(\"text/plain\"))) {\r",
+									"    pm.expect.fail(\"contentType not matched json/text: \" + contentType);\r",
+									"}\r",
+									"\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const answersArray = jsonData.answers || [];\r",
+									"\r",
+									"    let isSourceFound = false;\r",
+									"\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if (\r",
+									"            answersArray[i].Source &&\r",
+									"            answersArray[i].Cite &&\r",
+									"            answersArray[i].Cite.includes(\"Mintel\")\r",
+									"        ) {\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"\r",
+									"    pm.expect(isSourceFound, \"Expected source not found in answers\").to.eql(true);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-1396}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=Are consumers willing to pay premium?&source=lucy&selected_answers_limit=12&resultsize=small&debugmode=true&t=1770720303\n&researchType=QnA&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=1396&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "Are consumers willing to pay premium?"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "12"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1770720303\n"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "1396"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "4c9c5838-f6e3-b8ec-a18b-898c80ef70b9\n",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "baseUrl",
+			"value": "https://qa.lucy.ai/api/qna"
+		}
+	]
+}

@@ -1,0 +1,644 @@
+{
+	"info": {
+		"_postman_id": "53b16e17-c38b-4db7-9eaa-3b633ae2c337",
+		"name": "Shared/Trained_220",
+		"description": "# ⛓️ Get started here\n\nPostman allows you to test your APIs using simple Javascript code. You can evaluate your response body, headers, cookies, and more using the [ChaiJS BDD](https://www.chaijs.com/api/bdd/) syntax.\n\nThis template guides you through the process of setting up an integration test to ensure that all individual components of an API function together seamlessly.\n\nThe API under test in this collection includes three endpoints for registering and receiving a token, accessing your unique generated name, and unregistering a token:\n\n- POST `/register`\n- POST `/unregister`\n- GET `/my-name`\n    \n\nBy setting up requests in the order of the operation, we can test the flow of data to and from the endpoints and ensure they work together as expected. We also verify that the data persists between requests on the back end.\n\n## 🔖 **How to use this template**\n\n**Step 1:** Check out the requests' documentation to learn more about -\n\n- what each request is meant to do.\n- the tests we've added against each one.\n    \n\n**Step 2:** Run this collection by clicking on \"Run\".\n\n<img src=\"https://content.pstmn.io/84019b0f-69c8-4c5f-98b9-2c90a6f9a0b1/Y29sbGVjdGlvbi1ydW5uZXItYnV0dG9uLmpwZWc=\" alt=\"\" height=\"103\" width=\"266\">\n\n**Step 3:** To customize this template, replace the request URLs with your API endpoints and add or edit the tests if needed.\n\n## ℹ️ Resources\n\n[Scripting in Postman](https://learning.postman.com/docs/writing-scripts/intro-to-scripts/)\n\n[Test script examples](https://learning.postman.com/docs/writing-scripts/script-references/test-examples/)\n\n[Postman Sandbox API reference](https://learning.postman.com/docs/sending-requests/grpc/postman-sandbox-api/#writing-assertions)\n\n[Using the Collection Runner](https://learning.postman.com/docs/collections/running-collections/intro-to-collection-runs/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "22521821",
+		"_collection_link": "https://blue-shadow-172104.postman.co/workspace/Postman-Collections-for-Automat~17da522b-3881-4cee-9031-94e0efda1920/collection/22521821-53b16e17-c38b-4db7-9eaa-3b633ae2c337?action=share&source=collection_link&creator=22521821"
+	},
+	"item": [
+		{
+			"name": "Setup",
+			"item": [
+				{
+					"name": "Start_API_220",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"authToken\");\r",
+									"});\r",
+									"\r",
+									"responseBody = pm.response.json()\r",
+									"pm.globals.set(\"authToken-220\", responseBody.authToken);\r",
+									"pm.collectionVariables.set('token', pm.response.json().token)\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token_220}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"user\":\"{{test-user}}\",\"conn\":\"\",\"firstname\":\"{{test-first-name}}\",\"lastname\":\"{{test-last-name}}\",\r\n    \"sourceid\": \"\",\r\n    \"company\": 220\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/start",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"start"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Test API's",
+			"item": [
+				{
+					"name": "Shared Answer",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"\\\"success\\\":1\");\r",
+									"    pm.expect(pm.response.text()).to.include(\"sharedAnswerId\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"\r",
+									"  \r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-220}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "description",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "answer",
+									"value": "{\"AnswerID\":\"c62fa98a-e9a5-4372-9794-c423bb3ffbdf\",\"AnswerIDFile\":\"\",\"MD5\":\"\",\"Title\":\"Gen Zers are the most adventurous and active digital participants\\n\",\"Text\":\"<div class=\\\"cb-widget-chart_inner-wrapper\\\"> <img alt=\\\"US Time Spent on Social Media Platforms, by Age, 2023 (hrs:mins)\\\" class=\\\"cb-widget-chart_image-front\\\" src=\\\"https://contentstorage-na1.emarketer.com/5250976e7a63a00444ed4d66cdd64bed/283805\\\"></div><div class=\\\"cb-widget spec_text_widget\\\"> <ul>   <li> <strong>Gen Z dominates Snapchat and TikTok.</strong> Gen Z internet users are leading other generations in Snapchat and TikTok penetration by at least 20 percentage points. And the cohort is expected to overtake millennials on Instagram by 2024. Snapchats main appeal is messaging (particularly among teens), while TikTok is the go-to for short-form video entertainment.</li>   <li> <strong>Almost 60% of Gen Z has made a social commerce purchase this year,</strong> per our forecast. Roughly 50% of Gen Z social users reported using TikTok and Instagram for shopping/product discovery in the past month, according to our US Gen Z Social Media Survey. As the cohorts top social sites, the platforms provide easy access to user reviews in comments and response videos.</li>   <li> <strong>Gen Z games at higher rates than other generations.</strong> Nearly 71% of Gen Zers are digital gamers, per our forecast, and theyre likely to spend 3 to 6 hours gaming every week, according to a February 2023 poll conducted by Morning Consult. This is one of the few digital arenas where Gen Z beats millennials not only in penetration but in sizeby nearly a million users, according to our forecast. This lead is likely to change, however, as Gen Zers lose free time as they age.</li>  </ul> <div class=\\\"ContentTextAd\\\" data-analytics=\\\"Content-Middle-Ad\\\">  <div id=\\\"div-id-for-middle-fluid1-ad\\\" class=\\\"sc-ieKCvr hZYpCo\\\"></div> </div> <p><strong>What does it mean for advertisers?</strong> Social media platforms are the nexus of Gen Zs interests. The cohort still watches long-form video and takes up digital gaming, but social media is where they turn to share thoughts, get recommendations, and stay up to date on current events. As digital natives, theyre generally accustomed to adopting new technology. But because their preferred content spaces tend to prioritize personal experience over stylized brand marketing, transparency and authenticity are key in Gen Z-aimed messaging.</p></div>\",\"OriginalConfidence\":0.22896568179130555,\"Confidence\":0.74,\"Score\":0.673428475856781,\"ExpertRating\":0,\"TrainingCount\":0,\"Company\":\"InsiderIntelligence\",\"Source\":\"https://content-na1.emarketer.com/gen-zers-most-adventurous-active-digital-participants\",\"Cite\":\"Insider Intelligence\",\"DBEntities\":\"\",\"IdentifiedConcepts\":\"\",\"Answer_Concepts\":\"none\",\"Answer_Entities\":\"Organization--Morning Consult; Quantity--a million; DateTime--February 2023; PersonType--advertisers; Skill--digital gaming; PersonType--cohort; PersonType--teens; Quantity--71; PersonType--digital gamers; PersonType--digital participants; Product--Snapchat; PersonType--millennials; DateTime--every week; DateTime--by 2024.; Skill--user reviews; PersonType--Gen Zers; Product--games; DateTime--this year; Skill--social media; Location--US; Event--events; Skill--shopping; Skill--digital; Skill--social commerce; Skill--gaming; Person--Zers; Quantity--one; Quantity--2023; Product--TikTok; Quantity--50; DateTime--past month; Quantity--60; PersonType--users; Skill--messaging; PersonType--Gen; Skill--marketing; URL--https://contentstorage-na1.emarketer.com/5250976e7a63a00444ed4d66cdd64bed/283805; Quantity--3; Quantity--20 percentage points; PersonType--digital natives; Organization--Instagram; DateTime--6 hours\",\"Answer_Taxonomy\":\"none\",\"Answer_Keywords\":\"none\",\"Filter3\":\"common\",\"author_name\":\"\",\"FileName\":\"https://content-na1.emarketer.com/gen-zers-most-adventurous-active-digital-participants\",\"currentPageNumber\":0,\"totalpageCount\":0,\"startingPage\":0,\"Asset_Title\":\"\",\"Description\":\"\",\"Language\":\"\",\"ExpiryDate\":\"\",\"Products\":\"\",\"Topic\":\"\",\"Solutions\":\"\",\"Keywords_au\":\"\",\"Event\":\"\",\"doi\":\"\",\"assetDetailsUrl\":\"\",\"section\":\"\",\"V2Passage\":\"\",\"V2PassageAnswer\":\"\",\"V2PassageConfidence\":0,\"V2PassageOffsetStart\":0,\"V2PassageOffsetEnd\":0,\"isGPS\":false,\"isThirdPartySource\":true,\"shouldShowSourceNameInChat\":true,\"sourceMeta\":{\"url_regex\":\"\",\"is_third_party\":true,\"source_replacement\":\"\",\"should_show_source_name_in_chat\":true},\"answer_locations\":\"US\",\"answer_brands\":\"Morning Consult; Instagram\",\"answer_persons\":\"Zers\",\"combinedData\":\"Gen Zers are the most adventurous and active digital participants\\nGen Z dominates Snapchat and TikTok. Gen Z internet users are leading other generations in Snapchat and TikTok penetration by at least 20 percentage points. And the cohort is expected to overtake millennials on Instagram by 2024. Snapchat’s main appeal is messaging (particularly among teens), while TikTok is the go-to for short-form video entertainment. Almost 60% of Gen Z has made a social commerce purchase this year, per our forecast. Roughly 50% of Gen Z social users reported using TikTok and Instagram for shopping/product discovery in the past month, according to our US Gen Z Social Media Survey. As the cohort’s top social sites, the platforms provide easy access to user reviews in comments and response videos. Gen Z games at higher rates than other generations. Nearly 71% of Gen Zers are digital gamers, per our forecast, and they’re likely to spend 3 to 6 hours gaming every week, according to a February 2023 poll conducted by Morning Consult. This is one of the few digital arenas where Gen Z beats millennials not only in penetration but in size—by nearly a million users, according to our forecast. This lead is likely to change, however, as Gen Zers lose free time as they age. What does it mean for advertisers? Social media platforms are the nexus of Gen Z’s interests. The cohort still watches long-form video and takes up digital gaming, but social media is where they turn to share thoughts, get recommendations, and stay up to date on current events. As digital natives, they’re generally accustomed to adopting new technology. But because their preferred content spaces tend to prioritize personal experience over stylized brand marketing, transparency and authenticity are key in Gen Z-aimed messaging.\",\"Answer_EntitiesJson\":{\"organization\":\"Instagram\",\"quantity\":\"20 percentage points\",\"datetime\":\"6 hours\",\"persontype\":\"digital natives\",\"skill\":\"marketing\",\"product\":\"TikTok\",\"location\":\"US\",\"event\":\"events\",\"person\":\"Zers\",\"url\":\"https://contentstorage-na1.emarketer.com/5250976e7a63a00444ed4d66cdd64bed/283805\"},\"questionEntities\":\"\",\"questionConcepts\":\"\",\"questionTaxonomies\":\"\",\"questionKeywords\":\"\",\"Taxonomies\":[],\"CustomTaxonomies\":[],\"Concepts\":[],\"Entities\":[],\"Keywords\":[],\"Suggestions\":[],\"DiscoveryConcepts\":[],\"DiscoveryTaxonomies\":[],\"DiscoveryKeywords\":[],\"DiscoveryEntities\":[],\"CompanyandSource\":[],\"soruceSet\":[],\"Links\":[],\"MatchingTaxonomies\":0,\"MatchingConcepts\":0,\"MatchingEntities\":0,\"MatchingKeywords\":0,\"distance\":0,\"documentDate\":\"2024-01-04T03:00:00Z\",\"createdDate\":\"2024-01-04T02:36:11Z\",\"updatedDate\":\"2024-01-04T03:00:00Z\",\"categories\":\"\",\"Passage\":\"No passages are available for this answer unit based on the question asked\",\"meta\":{\"project_id\":38398631,\"file_id\":126136276,\"enrich\":\"categories_unavailable\"},\"organizationList\":[],\"locationList\":[],\"personList\":[],\"tagsList\":[],\"answerDate\":\"Modified Date\",\"Position\":1,\"isSaved\":false,\"href\":\"https://content-na1.emarketer.com/gen-zers-most-adventurous-active-digital-participants\",\"sourceType\":\"third_party\",\"fileType\":\"other\",\"isTagged\":false}",
+									"type": "text"
+								},
+								{
+									"key": "userid",
+									"value": "1878",
+									"type": "text"
+								},
+								{
+									"key": "usersId",
+									"value": "90884",
+									"type": "text"
+								},
+								{
+									"key": "note",
+									"value": "undefined",
+									"type": "text"
+								},
+								{
+									"key": "company",
+									"value": "220",
+									"type": "text"
+								},
+								{
+									"key": "answerid",
+									"value": "c62fa98a-e9a5-4372-9794-c423bb3ffbdf",
+									"type": "text"
+								},
+								{
+									"key": "question",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/sharedAnswer",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"sharedAnswer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Negative Training",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"\\\"ok\\\":true\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"\r",
+									"  \r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-220}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "question",
+									"value": "who is gopal?",
+									"type": "text"
+								},
+								{
+									"key": "title",
+									"value": "People Search",
+									"type": "text"
+								},
+								{
+									"key": "answerPosition",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "answerid",
+									"value": "1e4a75cc4437ee48b5f3736fe3c13e4aeed6140e4961189e00e7428650820bae",
+									"type": "text"
+								},
+								{
+									"key": "relevancy",
+									"value": "-1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/rate?savefilter=yes&sub_companies=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rate"
+							],
+							"query": [
+								{
+									"key": "savefilter",
+									"value": "yes"
+								},
+								{
+									"key": "sub_companies",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Negative Training",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"\\\"ok\\\":true\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"\r",
+									"  \r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-220}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "question",
+									"value": "who is gopal?",
+									"type": "text"
+								},
+								{
+									"key": "title",
+									"value": "People Search",
+									"type": "text"
+								},
+								{
+									"key": "answerPosition",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "answerid",
+									"value": "1e4a75cc4437ee48b5f3736fe3c13e4aeed6140e4961189e00e7428650820bae",
+									"type": "text"
+								},
+								{
+									"key": "relevancy",
+									"value": "0",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/rate?savefilter=yes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rate"
+							],
+							"query": [
+								{
+									"key": "savefilter",
+									"value": "yes"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Positive Training",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"\\\"ok\\\":true\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"\r",
+									"  \r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-220}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "question",
+									"value": "who is gopal?",
+									"type": "text"
+								},
+								{
+									"key": "title",
+									"value": "People Search",
+									"type": "text"
+								},
+								{
+									"key": "answerPosition",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "answerid",
+									"value": "1e4a75cc4437ee48b5f3736fe3c13e4aeed6140e4961189e00e7428650820bae",
+									"type": "text"
+								},
+								{
+									"key": "relevancy",
+									"value": "4",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/rate?savefilter=yes&sub_companies=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rate"
+							],
+							"query": [
+								{
+									"key": "savefilter",
+									"value": "yes"
+								},
+								{
+									"key": "sub_companies",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verified Answer",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"\\\"ok\\\":true\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"\r",
+									"  \r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-220}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "question",
+									"value": "who is gopal?",
+									"type": "text"
+								},
+								{
+									"key": "title",
+									"value": "People Search",
+									"type": "text"
+								},
+								{
+									"key": "answerPosition",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "answerid",
+									"value": "1e4a75cc4437ee48b5f3736fe3c13e4aeed6140e4961189e00e7428650820bae",
+									"type": "text"
+								},
+								{
+									"key": "relevancy",
+									"value": "4",
+									"type": "text"
+								},
+								{
+									"key": "verified",
+									"value": "true",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/rate?savefilter=yes&sub_companies=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rate"
+							],
+							"query": [
+								{
+									"key": "savefilter",
+									"value": "yes"
+								},
+								{
+									"key": "sub_companies",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Positive Training",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"\\\"ok\\\":true\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"\r",
+									"  \r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-220}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "question",
+									"value": "who is gopal?",
+									"type": "text"
+								},
+								{
+									"key": "title",
+									"value": "People Search",
+									"type": "text"
+								},
+								{
+									"key": "answerPosition",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "answerid",
+									"value": "1e4a75cc4437ee48b5f3736fe3c13e4aeed6140e4961189e00e7428650820bae",
+									"type": "text"
+								},
+								{
+									"key": "relevancy",
+									"value": "0",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/rate?savefilter=yes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rate"
+							],
+							"query": [
+								{
+									"key": "savefilter",
+									"value": "yes"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": "",
+			"disabled": true
+		},
+		{
+			"key": "baseUrl",
+			"value": "https://qa.lucy.ai/api"
+		}
+	]
+}

@@ -1,0 +1,1310 @@
+{
+	"info": {
+		"_postman_id": "a23acd3d-a340-4789-9d32-bbf4f3711537",
+		"name": "KRAFT_Tableau_Question_Testing",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "22521821",
+		"_collection_link": "https://blue-shadow-172104.postman.co/workspace/Postman-Collections-for-Automat~17da522b-3881-4cee-9031-94e0efda1920/collection/22521821-a23acd3d-a340-4789-9d32-bbf4f3711537?action=share&source=collection_link&creator=22521821"
+	},
+	"item": [
+		{
+			"name": "Setup",
+			"item": [
+				{
+					"name": "Start_API_880",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"authToken\");\r",
+									"});\r",
+									"\r",
+									"responseBody = pm.response.json()\r",
+									"pm.globals.set(\"authToken-880\", responseBody.authToken);\r",
+									"pm.collectionVariables.set('token', pm.response.json().token)\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "0",
+									"value": {
+										"key": "token",
+										"value": "",
+										"type": "string"
+									},
+									"type": "any"
+								},
+								{
+									"key": "token",
+									"value": "{{token_880}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"user\":\"{{test-user}}\",\"conn\":\"\",\"firstname\":\"{{test-first-name}}\",\"lastname\":\"{{test-last-name}}\",\"sourceid\":\"\",\"company\":880}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/start",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"start"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Questions",
+			"item": [
+				{
+					"name": "What percent of households shop at walmart?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- Krafts Tableau\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    var answersArray = jsonData.answers\r",
+									"    let isSourceFound = false;\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if(answersArray[i].hasOwnProperty('Source')\r",
+									"             && answersArray[i].Source\r",
+									"             && answersArray[i].Cite.includes('Krafts Tableau')){\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"    if(isSourceFound===true) return  pm.expect(isSourceFound).to.equals(true);\r",
+									"    pm.expect.fail(\"Answer Not Found\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-880}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=What percent of households shop at walmart?&source=lucy&selected_answers_limit=10&resultsize=small&debugmode=true&t=1707836755&researchType=QnA&selected_solr_companies=GPS-2731&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=880&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "What percent of households shop at walmart?"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "10"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1707836755"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selected_solr_companies",
+									"value": "GPS-2731"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "880"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "dbe7543c-8124-9b4d-33cc-6d98f952c290",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "what perfect of households have a peleton",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- Krafts Tableau\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    var answersArray = jsonData.answers\r",
+									"    let isSourceFound = false;\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if(answersArray[i].hasOwnProperty('Source')\r",
+									"             && answersArray[i].Source\r",
+									"             && answersArray[i].Cite.includes('Krafts Tableau')){\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"    if(isSourceFound===true) return  pm.expect(isSourceFound).to.equals(true);\r",
+									"    pm.expect.fail(\"Answer Not Found\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-880}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=what perfect of households have a peleton&source=lucy&selected_answers_limit=10&resultsize=small&debugmode=true&t=1707836755&researchType=QnA&selected_solr_companies=GPS-2731&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=880&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "what perfect of households have a peleton"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "10"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1707836755"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selected_solr_companies",
+									"value": "GPS-2731"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "880"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "dbe7543c-8124-9b4d-33cc-6d98f952c290",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "what is Heinz ketchup''s market share in the US",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- Krafts Tableau\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    var answersArray = jsonData.answers\r",
+									"    let isSourceFound = false;\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if(answersArray[i].hasOwnProperty('Source')\r",
+									"             && answersArray[i].Source\r",
+									"             && answersArray[i].Cite.includes('Krafts Tableau')){\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"    if(isSourceFound===true) return  pm.expect(isSourceFound).to.equals(true);\r",
+									"    pm.expect.fail(\"Answer Not Found\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-880}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=what is Heinz ketchup''s market share in the US&source=lucy&selected_answers_limit=10&resultsize=small&debugmode=true&t=1707836755&researchType=QnA&selected_solr_companies=GPS-2731&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=880&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "what is Heinz ketchup''s market share in the US"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "10"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1707836755"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selected_solr_companies",
+									"value": "GPS-2731"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "880"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "dbe7543c-8124-9b4d-33cc-6d98f952c290",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "What is walmart market share in Total US?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- Krafts Tableau\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    var answersArray = jsonData.answers\r",
+									"    let isSourceFound = false;\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if(answersArray[i].hasOwnProperty('Source')\r",
+									"             && answersArray[i].Source\r",
+									"             && answersArray[i].Cite.includes('Krafts Tableau')){\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"    if(isSourceFound===true) return  pm.expect(isSourceFound).to.equals(true);\r",
+									"    pm.expect.fail(\"Answer Not Found\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-880}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=What is walmart market share in Total US?&source=lucy&selected_answers_limit=10&resultsize=small&debugmode=true&t=1707836755&researchType=QnA&selected_solr_companies=GPS-2731&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=880&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "What is walmart market share in Total US?"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "10"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1707836755"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selected_solr_companies",
+									"value": "GPS-2731"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "880"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "dbe7543c-8124-9b4d-33cc-6d98f952c290",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Where is the latest PI Planning deck authored by Subroto",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- Krafts Tableau\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    var answersArray = jsonData.answers\r",
+									"    let isSourceFound = false;\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if(answersArray[i].hasOwnProperty('Source')\r",
+									"             && answersArray[i].Source\r",
+									"             && answersArray[i].Cite.includes('Krafts Tableau')){\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"    if(isSourceFound===true) return  pm.expect(isSourceFound).to.equals(true);\r",
+									"    pm.expect.fail(\"Answer Not Found\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-880}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=Where is the latest PI Planning deck authored by Subroto&source=lucy&selected_answers_limit=10&resultsize=small&debugmode=true&t=1707836755&researchType=QnA&selected_solr_companies=GPS-2731&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=880&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "Where is the latest PI Planning deck authored by Subroto"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "10"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1707836755"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selected_solr_companies",
+									"value": "GPS-2731"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "880"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "dbe7543c-8124-9b4d-33cc-6d98f952c290",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "How has market share changed v/s year ago",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- Krafts Tableau\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    var answersArray = jsonData.answers\r",
+									"    let isSourceFound = false;\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if(answersArray[i].hasOwnProperty('Source')\r",
+									"             && answersArray[i].Source\r",
+									"             && answersArray[i].Cite.includes('Krafts Tableau')){\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"    if(isSourceFound===true) return  pm.expect(isSourceFound).to.equals(true);\r",
+									"    pm.expect.fail(\"Answer Not Found\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-880}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=How has market share changed v/s year ago&source=lucy&selected_answers_limit=10&resultsize=small&debugmode=true&t=1707836755&researchType=QnA&selected_solr_companies=GPS-2731&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=880&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "How has market share changed v/s year ago"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "10"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1707836755"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selected_solr_companies",
+									"value": "GPS-2731"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "880"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "dbe7543c-8124-9b4d-33cc-6d98f952c290",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "What is publix average number of product trips per buyer?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- Krafts Tableau\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    var answersArray = jsonData.answers\r",
+									"    let isSourceFound = false;\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if(answersArray[i].hasOwnProperty('Source')\r",
+									"             && answersArray[i].Source\r",
+									"             && answersArray[i].Cite.includes('Krafts Tableau')){\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"    if(isSourceFound===true) return  pm.expect(isSourceFound).to.equals(true);\r",
+									"    pm.expect.fail(\"Answer Not Found\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-880}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=What is publix average number of product trips per buyer?&source=lucy&selected_answers_limit=10&resultsize=small&debugmode=true&t=1707836755&researchType=QnA&selected_solr_companies=GPS-2731&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=880&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "What is publix average number of product trips per buyer?"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "10"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1707836755"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selected_solr_companies",
+									"value": "GPS-2731"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "880"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "dbe7543c-8124-9b4d-33cc-6d98f952c290",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "How has household penetration in Total US changed v/s year ago",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- Krafts Tableau\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    var answersArray = jsonData.answers\r",
+									"    let isSourceFound = false;\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if(answersArray[i].hasOwnProperty('Source')\r",
+									"             && answersArray[i].Source\r",
+									"             && answersArray[i].Cite.includes('Krafts Tableau')){\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"    if(isSourceFound===true) return  pm.expect(isSourceFound).to.equals(true);\r",
+									"    pm.expect.fail(\"Answer Not Found\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-880}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=How has household penetration in Total US changed v/s year ago&source=lucy&selected_answers_limit=10&resultsize=small&debugmode=true&t=1707836755&researchType=QnA&selected_solr_companies=GPS-2731&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=880&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "How has household penetration in Total US changed v/s year ago"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "10"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1707836755"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selected_solr_companies",
+									"value": "GPS-2731"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "880"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "dbe7543c-8124-9b4d-33cc-6d98f952c290",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "On average, how often do shoppers buy at costco v/s year ago?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- Krafts Tableau\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    var answersArray = jsonData.answers\r",
+									"    let isSourceFound = false;\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if(answersArray[i].hasOwnProperty('Source')\r",
+									"             && answersArray[i].Source\r",
+									"             && answersArray[i].Cite.includes('Krafts Tableau')){\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"    if(isSourceFound===true) return  pm.expect(isSourceFound).to.equals(true);\r",
+									"    pm.expect.fail(\"Answer Not Found\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-880}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=On average, how often do shoppers buy at costco v/s year ago?&source=lucy&selected_answers_limit=10&resultsize=small&debugmode=true&t=1707836755&researchType=QnA&selected_solr_companies=GPS-2731&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=880&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "On average, how often do shoppers buy at costco v/s year ago?"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "10"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1707836755"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selected_solr_companies",
+									"value": "GPS-2731"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "880"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "dbe7543c-8124-9b4d-33cc-6d98f952c290",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "What percent of mexican consumers use delimex",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Answer from source -- Krafts Tableau\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    var answersArray = jsonData.answers\r",
+									"    let isSourceFound = false;\r",
+									"    for (let i = 0; i < answersArray.length; i++) {\r",
+									"        if(answersArray[i].hasOwnProperty('Source')\r",
+									"             && answersArray[i].Source\r",
+									"             && answersArray[i].Cite.includes('Krafts Tableau')){\r",
+									"            isSourceFound = true;\r",
+									"            break;\r",
+									"        }\r",
+									"    }\r",
+									"    if(isSourceFound===true) return  pm.expect(isSourceFound).to.equals(true);\r",
+									"    pm.expect.fail(\"Answer Not Found\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{authToken-880}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/answers?q=What percent of mexican consumers use delimex&source=lucy&selected_answers_limit=10&resultsize=small&debugmode=true&t=1707836755&researchType=QnA&selected_solr_companies=GPS-2731&selectedLanguage=null&view=answer&isdocview=false&saveHistory=true&lucy-version=4&companyId=880&synopsis=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"answers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "What percent of mexican consumers use delimex"
+								},
+								{
+									"key": "source",
+									"value": "lucy"
+								},
+								{
+									"key": "selected_answers_limit",
+									"value": "10"
+								},
+								{
+									"key": "resultsize",
+									"value": "small"
+								},
+								{
+									"key": "debugmode",
+									"value": "true"
+								},
+								{
+									"key": "t",
+									"value": "1707836755"
+								},
+								{
+									"key": "researchType",
+									"value": "QnA"
+								},
+								{
+									"key": "selected_solr_companies",
+									"value": "GPS-2731"
+								},
+								{
+									"key": "selectedLanguage",
+									"value": "null"
+								},
+								{
+									"key": "view",
+									"value": "answer"
+								},
+								{
+									"key": "isdocview",
+									"value": "false"
+								},
+								{
+									"key": "saveHistory",
+									"value": "true"
+								},
+								{
+									"key": "lucy-version",
+									"value": "4"
+								},
+								{
+									"key": "companyId",
+									"value": "880"
+								},
+								{
+									"key": "synopsis",
+									"value": "false"
+								},
+								{
+									"key": "tempQuestionId",
+									"value": "dbe7543c-8124-9b4d-33cc-6d98f952c290",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "baseUrl",
+			"value": "https://qa.lucy.ai/api/qna"
+		}
+	]
+}
